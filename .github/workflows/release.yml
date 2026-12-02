@@ -32,6 +32,6 @@ jobs:
         run: |
           version=$(ruby -e 'print Gem::Specification.load("yard-inline-rbs.gemspec").version')
           test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME is not v$version"; exit 1; }
-      - uses: rubygems/configure-rubygems-credentials@v2.1.0
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
       - run: gem build yard-inline-rbs.gemspec
       - run: gem push yard-inline-rbs-*.gem
